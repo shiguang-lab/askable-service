@@ -90,6 +90,7 @@ func (s StaticLookup) Entitlement(_ context.Context, subject string) (Entitlemen
 
 // QuotaBytes returns the cloud-sync storage quota for a plan.
 // Free has no cloud sync. Pro is 100 MiB. Ultra is 1 GiB.
+// An active Pro trial is reported by billing as tier "pro", so it uses the Pro quota.
 func QuotaBytes(tier string) (enabled bool, quota int64) {
 	switch strings.ToLower(strings.TrimSpace(tier)) {
 	case "pro":
