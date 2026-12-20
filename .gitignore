@@ -1,0 +1,13 @@
+# Binaries
+/askable-service
+*.exe
+*.test
+*.out
+
+# Local runtime data
+/data/
+*.env
+!deploy/*.env.example
+
+# macOS
+.DS_Store

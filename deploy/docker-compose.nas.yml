@@ -1,0 +1,21 @@
+name: shiguang-askable
+
+services:
+  askable-service:
+    image: ghcr.io/shiguang-lab/askable-service:${ASKABLE_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ./askable.env
+    volumes:
+      - ./data:/data
+    networks:
+      - auth-edge
+      - opc-infra
+
+networks:
+  auth-edge:
+    external: true
+    name: shiguang-auth-edge
+  opc-infra:
+    external: true
+    name: opc-infra_default
